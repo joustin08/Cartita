@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 de Mayo - Día de las Cartas de Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg: #fef9f3;
+            --card-bg: #fffefb;
+            --text: #3d2c2c;
+            --text-light: #7a6a6a;
+            --accent: #d4a5a5;
+            --accent-strong: #c97b7b;
+            --border: #e8d5d5;
+            --shadow: rgba(180, 150, 150, 0.15);
+            --snoopy-red: #e8757a;
+            --snoopy-yellow: #f7d794;
+            --snoopy-blue: #7eb8da;
+            --paper: #fffdf7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fef9f3 30%, #fdf6f0 60%, #fef5f5 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondos decorativos */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,182,182,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(182,215,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255,218,185,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(1%, -1%); }
+            66% { transform: translate(-1%, 1%); }
+        }
+
+        /* Copos decorativos flotantes */
+        .floating-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 28px;
+            animation: floatAround linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ============ CONTENEDOR PRINCIPAL ============ */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Tarjeta cerrada (sobre) */
+        .closed-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 
+                0 4px 20px var(--shadow),
+                0 20px 50px rgba(180, 150, 150, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .closed-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 
+                0 8px 30px var(--shadow),
+                0 30px 60px rgba(180, 150, 150, 0.3);
+            border-color: var(--accent);
+        }
+
+        .closed-card:active {
+            transform: scale(0.97);
+            transition: transform 0.1s ease;
+        }
+
+        /* Decoración sutil en la tarjeta */
+        .closed-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(212,165,165,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        /* Snoopy en la tarjeta cerrada */
+        .snoopy-closed {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: snoopyBounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        @keyframes snoopyBounce {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-15px); }
+            50% { transform: translateY(0); }
+            70% { transform: translateY(-8px); }
+        }
+
+        .closed-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .closed-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            color: var(--accent-strong);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .closed-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        /* Sello decorativo */
+        .wax-seal-mini {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-strong), #b86464);
+            margin-top: 15px;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(200,120,120,0.3);
+        }
+
+        .wax-seal-mini::after {
+            content: '❤';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 18px;
+        }
+
+        /* Borde decorativo */
+        .card-border {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        /* ============ MODAL DE LA CARTA ============ */
+        .letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 20, 20, 0.85);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .letter-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .letter-scroll {
+            width: 100%;
+            max-width: 600px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 15px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .letter-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .letter-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(200,150,150,0.4);
+            border-radius: 10px;
+        }
+
+        /* La carta */
+        .letter-paper {
+            background: var(--paper);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.2),
+                0 30px 80px rgba(0,0,0,0.3);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .letter-overlay.active .letter-paper {
+            transform: translateY(0);
+            opacity: 1;
+            transition-delay: 0.15s;
+        }
+
+        /* Header con imagen */
+        .letter-hero {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5e6e6, #e8d5d5);
+        }
+
+        .letter-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Degradado de imagen a papel */
+        .letter-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255,253,247,0.3) 30%,
+                rgba(255,253,247,0.7) 60%,
+                rgba(255,253,247,0.95) 85%,
+                var(--paper) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* Overlay superior sutil */
+        .hero-overlay-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 35px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-date-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.4);
+            line-height: 1.1;
+            letter-spacing: 1px;
+        }
+
+        .hero-title span {
+            font-weight: 400;
+            font-style: italic;
+            font-size: 38px;
+        }
+
+        /* Contenido */
+        .letter-body-wrap {
+            padding: 40px 35px 50px;
+            position: relative;
+            background: var(--paper);
+        }
+
+        /* Snoopy decorativo en la carta */
+        .snoopy-inline {
+            text-align: center;
+            font-size: 45px;
+            margin: 15px 0;
+            opacity: 0.7;
+        }
+
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .letter-text .first-letter {
+            font-size: 68px;
+            font-weight: 700;
+            float: left;
+            line-height: 0.7;
+            margin-right: 12px;
+            margin-top: 6px;
+            color: var(--accent-strong);
+        }
+
+        .letter-text p {
+            margin-bottom: 22px;
+        }
+
+        /* Cita destacada */
+        .love-quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--accent-strong);
+            font-size: 18px;
+            margin: 25px 0;
+            padding: 20px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .love-quote::before,
+        .love-quote::after {
+            content: '"';
+            font-size: 50px;
+            color: var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+            position: absolute;
+            line-height: 1;
+        }
+
+        .love-quote::before {
+            top: -10px;
+            left: 10px;
+        }
+
+        .love-quote::after {
+            bottom: -30px;
+            right: 10px;
+        }
+
+        /* Separador */
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: var(--accent);
+            font-size: 14px;
+            letter-spacing: 8px;
+        }
+
+        /* Firma */
+        .signature-area {
+            text-align: right;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .signature-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .signature-hearts {
+            color: var(--accent-strong);
+            font-size: 14px;
+            letter-spacing: 5px;
+        }
+
+        /* Botón cerrar */
+        .close-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 1100;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            color: var(--text);
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .letter-overlay.active .close-btn {
+            opacity: 1;
+            pointer-events: all;
+            transition-delay: 0.5s;
+        }
+
+        .close-btn:hover {
+            background: #fff;
+            transform: rotate(90deg) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 600px) {
+            .letter-hero {
+                height: 250px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .hero-title span {
+                font-size: 26px;
+            }
+
+            .hero-overlay-top {
+                padding: 20px 22px;
+            }
+
+            .hero-date-badge {
+                font-size: 9px;
+                padding: 6px 14px;
+                letter-spacing: 3px;
+            }
+
+            .letter-body-wrap {
+                padding: 25px 20px 35px;
+            }
+
+            .letter-text {
+                font-size: 17px;
+                line-height: 1.7;
+            }
+
+            .letter-text .first-letter {
+                font-size: 50px;
+            }
+
+            .signature-name {
+                font-size: 26px;
+            }
+
+            .closed-card {
+                padding: 30px 20px;
+            }
+
+            .snoopy-closed {
+                font-size: 60px;
+            }
+
+            .closed-title {
+                font-size: 24px;
+            }
+
+            .close-btn {
+                top: 12px;
+                right: 12px;
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .letter-hero {
+                height: 200px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .hero-title span {
+                font-size: 20px;
+            }
+
+            .letter-body-wrap {
+                padding: 20px 16px 28px;
+            }
+
+            .letter-text {
+                font-size: 15px;
+            }
+
+            .letter-text .first-letter {
+                font-size: 40px;
+            }
+
+            .snoopy-closed {
+                font-size: 50px;
+            }
+
+            .closed-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decoraciones flotantes -->
+    <div class="floating-decorations" id="floatingDeco"></div>
+
+    <!-- ========== TARJETA CERRADA ========== -->
+    <div class="main-wrapper">
+        <div class="closed-card" onclick="openLetter()" id="closedCard">
+            <div class="card-border"></div>
+            <div class="snoopy-closed">🐾</div>
+            <div class="closed-title">Una carta para ti</div>
+            <div class="closed-date">20 de Mayo</div>
+            <div class="closed-subtitle">Día de las Cartas de Amor</div>
+            <div class="wax-seal-mini"></div>
+            <p style="margin-top:12px; font-size:12px; color:#b8a0a0;">Toca para abrir ✦</p>
+        </div>
+    </div>
+
+    <!-- ========== OVERLAY CARTA ABIERTA ========== -->
+    <div class="letter-overlay" id="letterOverlay">
+        <button class="close-btn" onclick="closeLetter()" title="Cerrar carta">✕</button>
+
+        <div class="letter-scroll">
+            <div class="letter-paper">
+                
+                <!-- Imagen con degradado -->
+                <div class="letter-hero">
+                    <!-- CAMBIA ESTE LINK por la URL de tu imagen en GitHub -->
+                    <img src="imagen.png.jpeg" alt="Nosotros">
+                    
+                    <div class="hero-overlay-top">
+                        <div class="hero-date-badge">20 · Mayo · 2026</div>
+                        <h1 class="hero-title">Para mi<br><span>persona favorita</span></h1>
+                    </div>
+                </div>
+
+                <!-- Contenido de la carta -->
+                <div class="letter-body-wrap">
+                    
+                    <div class="snoopy-inline">💌</div>
+
+                    <div class="letter-text">
+                        <p>
+                            <span class="first-letter">D</span>icen que hoy 20 de mayo se celebra el día de las cartas de amor y pues no queria perder la oportunidad de dedicarte una, aunque sea digital te la dedico. Pues solo decirte que te quiero y te amo mucho a pesar de los días buenos, malos y muy malos, eres importante para mí, y ya se que no todo es color de rosas, y que peleamos por todo, pero no quiero que pienses que por eso te quiero o te amo menos, la verdad es que pues aunque todo sea extraño a veces, no me gustaría perderte x nada del mundo. Es que dios mío Wil, me caes mal, pero te amo más que eso y te quiero un montón. Que haría sin ti sinceramente, la verdad es que pues no sé xq pido mucho si nadie me a dado nada excepto tú, solo tu compañía, tu cercania y que me dediques tu tiempo son cosas x las cuales debo de estar agradecido. Te quiero mil.
+                        </p>
+
+                        <p><strong>
+                            ¿Qué es lo que más amo de ti?
+                         </p>
+                            </strong><p>
+                          Nunca me he puesto a pensar realmente eso, pero algo que me gusta mucho mucho es cuando te ríes conmigo, siento que en ese momento no existe nada más que solo tú y yo, es un momento que pensándolo bien no se repite mucho. Osea pensar que la persona que amo y me gusta se está riendo conmigo, es un regalo muy bonito para mí, como ayer que estabamos viendo videos, y te reias de verdad, eso me gustaba mucho y no pasa muy seguido ✨
+                            </p>
+ 
+                         <div class="love-quote">
+                             En verdad te quiero mucho Wil,<br>
+                            Gracias x estar conmigo a pesar de todo
+                         </div>
+
+                           <p><strong>
+                            ¿Cómo comenzó nuestra historia?
+                         </p>
+                            </strong><p>
+                        Nuestras historias comenzó cuando nos conocimos en un cumpleaños xd, y luego me llevastes a un parque, dónde ocurrió nuestro primer beso, y luego pasaron los días hasta que te pedí que fueras mi noviecito bonito ese 11 de enero, hoy es 20 de mayo y aún seguimos luchando, y digo luchando xq la verdad las peleas han estado potentes 🥺 pero pues tú compañía me hace feliz, no puedo ni quiero imaginarme una vida sin que estés vos a mí ladito 😓. 
+
+                            </p>
+                           
+                            <p><strong>
+                            ¿Qué sueños quiero contigo? 
+                         </p>
+                            </strong><p>
+<p>1. Caerle bien a tu mamita y a tu hermanita</p>
+<p>2. Durar toda la vida contigo si es posible</p>
+<p>3. Tener nuestra casita</p>
+<p>4. Trabajar para por fin invitarte</p>
+<p>5. Amarte toda la vida</p>
+<p>6. Ayudarte en lo que pueda, sea lo que sea</p>
+                            </p>
+
+                        <p><strong>
+                            "Te amo mucho Wilmer, feliz dia"
+                         </p>
+                            </strong><p>
+                    </div>
+
+                    <div class="divider">— ✦ —</div>
+
+                    <div class="signature-area">
+                        <div class="signature-name">Joustin</div>
+                        <div class="signature-hearts">♥ ♥ ♥ ♥</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear decoraciones flotantes
+        function createFloatingDecorations() {
+            const container = document.getElementById('floatingDeco');
+            const items = ['🌸', '💮', '🕊️', '✨', '🌷', '🦋', '🍃', '💫', '🌿', '🪷', '🐾', '💌'];
+            
+            for (let i = 0; i < 20; i++) {
+                const item = document.createElement('span');
+                item.classList.add('floating-item');
+                item.textContent = items[Math.floor(Math.random() * items.length)];
+                item.style.left = Math.random() * 90 + '%';
+                item.style.fontSize = (Math.random() * 20 + 18) + 'px';
+                item.style.animationDuration = (Math.random() * 18 + 12) + 's';
+                item.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(item);
+            }
+        }
+
+        createFloatingDecorations();
+
+        // Abrir carta
+        function openLetter() {
+            const overlay = document.getElementById('letterOverlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            const card = document.getElementById('closedCard');
+            card.style.transform = 'scale(0.95)';
+            card.style.opacity = '0.5';
+            card.style.transition = 'all 0.3s ease';
+        }
+
+        // Cerrar carta
+        function closeLetter() {
+            const overlay = document.getElementById('letterOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+            
+            const card = document.getElementById('closedCard');
+            setTimeout(() => {
+                card.style.transform = '';
+                card.style.opacity = '';
+            }, 200);
+        }
+
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLetter();
+            }
+        });
+
+        // Cerrar al hacer clic fuera de la carta
+        document.getElementById('letterOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLetter();
+            }
+        });
+
+        // Efecto parallax sutil al scroll
+        const letterScroll = document.querySelector('.letter-scroll');
+        if (letterScroll) {
+            letterScroll.addEventListener('scroll', function() {
+                const scrollTop = this.scrollTop;
+                const heroImg = document.querySelector('.letter-hero img');
+                if (heroImg && scrollTop < 350) {
+                    heroImg.style.transform = `translateY(${scrollTop * 0.25}px)`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
